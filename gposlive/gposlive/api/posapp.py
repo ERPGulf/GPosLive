@@ -1565,7 +1565,7 @@ def get_item_detail(
             "item_code": item_code,
             "price_list": price_list,
             "selling": 1,
-            "valid_upto": ["in", [None, "", today]],
+            "valid_upto": ["is", "not set"],
         },
         or_filters=[
             {"valid_from": ["<=", today]},
