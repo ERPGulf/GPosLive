@@ -2,7 +2,6 @@
   "home": "الرئيسية",
   "settings": "الإعدادات",
   "language": "اللغة",
-  
   "closing_pos_shift": "إغلاق وردية نقاط البيع",
   "edit": "تعديل",
   "submit": "إرسال",
@@ -11,7 +10,6 @@
   "closing_amount": "المبلغ الختامي",
   "expected_amount": "المبلغ المتوقع",
   "difference": "الفرق",
-    
   "Customer": "العميل",
   "Customers not found": "لم يتم العثور على عملاء",
   "ID": "المعرف",
@@ -19,9 +17,6 @@
   "Email": "البريد الإلكتروني",
   "Primary Address": "العنوان الرئيسي",
   "Country Code": "رمز الدولة",
-
-
-  
   "Load Sales Invoice": "تحميل فاتورة البيع",
   "Load previously saved invoices": "تحميل الفواتير المحفوظة سابقًا",
   "Select an invoice to load": "يرجى اختيار فاتورة للتحميل",
@@ -30,16 +25,11 @@
   "Time": "الوقت",
   "Invoice": "الفاتورة",
   "Amount": "المبلغ",
-
   "Closing POS Shift": "إغلاق نقطة البيع",
   "Closing Amount": "المبلغ الختامي",
   "Expected Amount": "المبلغ المتوقع",
   "Difference": "الفرق",
-
-  
   "NLine": "سطر جديد",
-  
-
   "search_items": "البحث عن العناصر",
   "qty": "الكمية",
   "nline": "سطر جديد",
@@ -54,15 +44,12 @@
   "full_name": "الاسم الكامل",
   "mobile_no": "رقم الجوال",
   "search_button": "بحث",
-
   "Add New Address": "إضافة عنوان جديد",
   "Address Name": "اسم العنوان",
   "Address Line 1": "العنوان الأول",
   "Address Line 2": "العنوان الثاني",
   "State": "الولاية",
- 
   "Customer Address created successfully.": "تم إنشاء عنوان العميل بنجاح.",
-
   "New Customer": "عميل جديد",
   "Customer Name": "اسم العميل",
   "Customer Name is required": "اسم العميل مطلوب",
@@ -85,23 +72,18 @@
   "Building No": "رقم المبنى",
   "Post code": "الرمز البريدي",
   "Close": "إغلاق",
-  "Submit": "إرسال", 
-
-
+  "Submit": "إرسال",
   "Create POS Opening Shift": "إنشاء وردية فتح نقاط البيع",
   "POS Profile": "ملف نقطة البيع",
   "Mode of Payment": "طريقة الدفع",
   "Opening Amount": "المبلغ الافتتاحي",
   "Edit": "تعديل",
   "Cancel": "إلغاء",
-
-
   "Bundles": "الحزم",
   "Bundle": "حزمة",
   "Back": "رجوع",
   "Item Code": "رمز الصنف",
   "Qty": "الكمية",
-
   "Coupons": "القسائم",
   "Coupon": "قسيمة",
   "Add": "إضافة",
@@ -109,9 +91,6 @@
   "Select a customer to use coupon": "اختر عميلاً لاستخدام القسيمة",
   "This coupon already used!": "تم استخدام هذه القسيمة بالفعل!",
   "Apply": "تطبيق",
-
-
-  
   "Select Payment": "اختر الدفع",
   "Full Name": "الاسم الكامل",
   "Search": "بحث",
@@ -120,8 +99,29 @@
   "Applied": "تم التطبيق",
   "Give Item": "العنصر المجاني",
   "New Offer Available": "عرض جديد متاح",
-
   "select_return_invoice": "اختر فاتورة الإرجاع",
+  "scan_item_barcode": "امسح باركود القطعة",
+  "return_ready_to_scan": "جاهز للمسح...",
+  "return_scan_disabled": "معطّل",
+  "return_scan_disabled_full": "معطّل (لا توجد قطع متاحة للإرجاع)",
+  "return_locked": "تم القفل",
+  "return_reset": "بحث جديد",
+  "return_col_item_name": "الاسم",
+  "return_col_item_code": "رمز الصنف",
+  "return_col_price": "السعر",
+  "return_col_action": "إجراء",
+  "return_total": "إجمالي المرتجع",
+  "return_scan_to_add": "امسح باركود القطع لإضافتها",
+  "return_scan_remaining": "امسح باركود القطع المتبقية",
+  "return_no_data": "لا توجد بيانات",
+  "return_proceed": "إضافة القطع للمرتجع",
+  "return_msg_partial": "تم عمل مرتجع جزئي لبعض القطع في هذه الفاتورة،",
+  "return_msg_full": "تم إرجاع كامل هذه الفاتورة مسبقاً،",
+  "return_print_link": "اضغط هنا لطباعة فاتورة المرتجع",
+  "return_msg_not_found": "يرجى التحقق من رقم الفاتورة أو التأكد مما إذا كانت قديمة جداً",
+  "return_item_not_in_invoice": "القطعة {code} غير موجودة في هذه الفاتورة",
+  "return_item_already_returned": "تم إرجاع القطعة {code} مسبقاً",
+  "return_item_qty_reached": "تمت إضافة كامل الكمية المتبقية من القطعة {code}",
   "invoice_id": "رقم الفاتورة",
   "search": "بحث",
   "close": "إغلاق",
@@ -130,12 +130,9 @@
   "date": "التاريخ",
   "invoice": "الفاتورة",
   "amount": "المبلغ",
-
-
   "select_sales_orders": "اختر طلبات البيع",
   "order_id": "رقم الطلب",
   "order": "الطلب",
-
   "update_customer": "تحديث العميل",
   "create_customer": "إنشاء عميل",
   "customer_name": "اسم العميل",
@@ -156,11 +153,8 @@
   "customer_created": "تم إنشاء العميل بنجاح.",
   "customer_updated": "تم تحديث العميل بنجاح.",
   "customer_creation_failed": "فشل في إنشاء العميل.",
-
   "Select Item": "اختر العنصر",
   "rate_currency": "{rate} {currency}",
-
-
   "POS": "نقطة البيع",
   "Awesome": "الرائع",
   "Menu": "القائمة",
@@ -169,7 +163,6 @@
   "Logout": "تسجيل الخروج",
   "About": "حول",
   "Payments": "المدفوعات",
-
   "Search Items": "بحث عن العناصر",
   "Search by item code, serial number, batch no or barcode": "ابحث برمز العنصر أو الرقم التسلسلي أو رقم الدُفعة أو الباركود",
   "QTY": "الكمية",
@@ -178,22 +171,17 @@
   "List": "قائمة",
   "Card": "بطاقة",
   "Offers": "عروض",
-
   "Name": "الاسم",
   "Code": "الرمز",
   "Rate": "السعر",
   "Available QTY": "الكمية المتوفرة",
-
   "is Offer": "عرض",
-
   "Save and Clear": "حفظ ومسح",
   "Load Draft sales": "تحميل المبيعات المسودة",
   "Select S.O": "اختر أمر البيع",
   "Cancel Sale": "إلغاء البيع",
   "Sales Return": "مرتجع المبيعات",
   "PAY": "ادفع",
-
- 
   "UOM": "الوحدة",
   "Rate Inc. Tax": "السعر شامل الضريبة",
   "Discount Percentage": "نسبة الخصم",
@@ -212,38 +200,30 @@
   "Total Qty": "إجمالي الكمية",
   "Shipping Rule": "قاعدة الشحن",
   "Shipping Rule not found": "لم يتم العثور على قاعدة الشحن",
-
   "Additional Discount": "خصم إضافي",
   "Add Percentage Discount": "إضافة خصم بالنسبة المئوية",
   "Items Discounts": "خصومات الأصناف",
   "Total": "الإجمالي",
-
   "Submit & Print": "إرسال وطباعة",
   "Cancel Payment": "إلغاء الدفع",
-
   "Credit Change": "الباقي كرصيد",
   "Paid Change": "التغيير المدفوع",
   "Paid Amount": "المبلغ المدفوع",
-
   "Rounded Total": "الإجمالي المقرب",
   "Grand Total": "الإجمالي النهائي",
   "Discount Amount": "قيمة الخصم",
   "Total Amount": "المبلغ الإجمالي",
   "Tax and Charges": "الضرائب والرسوم",
   "Net Total": "الإجمالي الصافي",
-
-
   "Cash": "نقدًا",
   "Credit Card": "بطاقة ائتمان",
   "Bank": "بنك",
   "Wallet": "محفظة",
   "Bank Draft": "سحب مصرفي",
-
   "Redeem Loyalty Points": "استبدال نقاط الولاء",
   "You can redeem upto": "يمكنك الاستبدال حتى",
   "Redeemed Customer Credit": "رصيد العميل المستبدل",
   "You can redeem credit upto": "يمكنك استبدال الرصيد حتى",
-
   "Address": "العنوان",
   "Purchase Order": "أمر الشراء",
   "Purchase Order Date": "تاريخ أمر الشراء",
@@ -257,16 +237,12 @@
   "Redeem Credit": "استبدال الرصيد",
   "Sales Person": "مندوب المبيعات",
   "Mobile Number": "رقم الجوال",
-
   "Change": "المتبقي",
   "To Be Paid": "المبلغ المستحق",
-
   "Items per page": "عدد العناصر في الصفحة",
   "Sales Person not found": "لم يتم العثور على مندوب المبيعات",
   "of": "من",
-
   "Select items to sell": "اختر العناصر للبيع",
-
   "Cancel Sale ?": "إلغاء البيع ؟",
   "Yes, Cancel sale": "نعم، ألغِ البيع",
   "Charges not found": "لم يتم العثور على الرسوم",
@@ -287,31 +263,23 @@
   "The item {0} cannot be returned because it is not in the invoice {1}": "العنصر {0} لا يمكن إرجاعه لأنه غير موجود في الفاتورة {1}",
   "The QTY of the item {0} cannot be greater than {1}": "كمية العنصر {0} لا يمكن أن تكون أكبر من {1}",
   "Loyalty Point Offer Applied": "تم تطبيق عرض نقاط الولاء",
-
   "No data available": "لا توجد بيانات",
   "Please select a Sales Person before submitting.": "يرجى اختيار مندوب مبيعات قبل الإرسال",
-
   "Get Payments {paymentMethod}": "استلام المدفوعات {paymentMethod}",
   "Confirm Mobile Number": "تأكيد رقم الجوال",
   "Please request phone payment or use other payment method": "يرجى طلب الدفع عبر الهاتف أو استخدام طريقة دفع أخرى",
   "waiting_for_payment": "في انتظار الدفع...",
   "Payment request failed": "فشل طلب الدفع",
-
   "payment_request_timeout": "استغرق طلب الدفع وقتًا طويلاً للرد. يرجى محاولة طلب الدفع مرة أخرى",
   "nothing_to_save": "لا يوجد شيء للحفظ",
-
   "input_too_long": "الإدخال طويل جدًا!",
   "error_saving_invoice": "خطأ في حفظ الفاتورة الحالية",
   "serial_already_added": "الرقم التسلسلي {serial} تمت إضافته بالفعل!",
-
-  "Selected customer not found in cached list." : "العميل المحدد غير موجود في القائمة المخزنة مؤقتًا.",
-  
+  "Selected customer not found in cached list.": "العميل المحدد غير موجود في القائمة المخزنة مؤقتًا.",
   "ALL": "الكل",
-
   "barcode_not_found": "لا يوجد عنصر يحتوي على هذا الباركود \"{code}\"",
-  "Pincode must be exactly 5 digits!" : "يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط!",
-  "Building number must be exactly 4 digits!" : "يجب أن يكون رقم المبنى 4 أرقام بالضبط!",
-
+  "Pincode must be exactly 5 digits!": "يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط!",
+  "Building number must be exactly 4 digits!": "يجب أن يكون رقم المبنى 4 أرقام بالضبط!",
   "Processing Credit Card": "جاري معالجة بطاقة الائتمان",
   "Please complete the transaction on the terminal...": "يرجى إكمال المعاملة على الجهاز...",
   "Cancel Transaction": "إلغاء المعاملة",
@@ -322,8 +290,4 @@
   "Please enter a valid credit card amount first": "يرجى إدخال مبلغ صحيح لبطاقة الائتمان أولاً",
   "Credit Card not approved. Cannot submit invoice.": "لم تتم الموافقة على بطاقة الائتمان. لا يمكن إرسال الفاتورة.",
   "Credit Card in progress. Please wait...": "جاري معالجة بطاقة الائتمان. يرجى الانتظار..."
-  
-
-  
-
 }

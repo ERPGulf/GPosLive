@@ -2013,14 +2013,30 @@ def get_customer_address(customer_name: str) -> list:
     )
     return address[0] if address else {}
 
+DEFAULT_RETURN_PERIOD_DAYS = 15
+
+
+def get_return_period_days(pos_profile: str | None = None) -> int:
+    """Days back an invoice can still be selected for return in the POS.
+
+    Read from POS Profile > Return Allowed Within (Days). Falls back to 15 when
+    no profile is passed, or the field is empty, 0 or not installed yet.
+    """
+    days = 0
+    if pos_profile and frappe.get_meta("POS Profile").has_field("custom_return_period_days"):
+        days = cint(frappe.db.get_value("POS Profile", pos_profile, "custom_return_period_days"))
+    return days if days > 0 else DEFAULT_RETURN_PERIOD_DAYS
+
+
 @frappe.whitelist()
 def search_invoices_for_return(
     invoice_name: str,
     company: str,
+    pos_profile: str | None = None,
 ) -> list:
     from frappe.utils import add_days, nowdate, flt
 
-    from_date = add_days(nowdate(), -15)
+    from_date = add_days(nowdate(), -get_return_period_days(pos_profile))
 
     invoices = frappe.get_list(
         "Sales Invoice",
@@ -2103,6 +2119,150 @@ def search_invoices_for_return(
             })
 
     return result
+
+
+@frappe.whitelist()
+def get_invoice_for_return(
+    invoice_name: str,
+    company: str,
+    pos_profile: str | None = None,
+) -> dict:
+    """Validate one invoice for the two-step Sales Return popup.
+
+    status is one of:
+      valid      no earlier return; every line is available
+      partial    some qty already returned; items holds only what is left
+      full       nothing left to return
+      not_found  no submitted invoice with this number in the return window
+                 (POS Profile > Return Allowed Within (Days), default 15)
+
+    items carries the remaining qty per line plus every barcode of the item, so
+    the POS can match item scans without another server call. return_invoices
+    lists the earlier returns for the print links.
+    """
+    from frappe.utils import add_days, nowdate, flt
+
+    invoice_name = (invoice_name or "").strip()
+    if not invoice_name:
+        return {"status": "not_found"}
+
+    filters = {
+        "company": company,
+        "docstatus": 1,
+        "is_return": 0,
+        "posting_date": [">=", add_days(nowdate(), -get_return_period_days(pos_profile))],
+    }
+
+    names = frappe.get_list(
+        "Sales Invoice",
+        filters={**filters, "name": invoice_name},
+        pluck="name",
+        limit_page_length=1,
+    )
+    if not names:
+        # A partial number is accepted only when it identifies exactly one invoice.
+        names = frappe.get_list(
+            "Sales Invoice",
+            filters={**filters, "name": ["like", f"%{invoice_name}%"]},
+            pluck="name",
+            limit_page_length=2,
+        )
+        if len(names) != 1:
+            return {"status": "not_found"}
+
+    doc = frappe.get_doc("Sales Invoice", names[0])
+
+    return_invoices = frappe.get_all(
+        "Sales Invoice",
+        filters={"return_against": doc.name, "docstatus": 1, "is_return": 1},
+        fields=["name", "posting_date", "grand_total"],
+        order_by="creation asc",
+    )
+
+    # Qty already returned per item, consumed line by line below so an item that
+    # sits on two lines of the invoice is not deducted twice.
+    returned_left = {}
+    if return_invoices:
+        for r in frappe.get_all(
+            "Sales Invoice Item",
+            filters={"parent": ["in", [d.name for d in return_invoices]]},
+            fields=["item_code", "qty"],
+        ):
+            returned_left[r.item_code] = returned_left.get(r.item_code, 0) + abs(flt(r.qty))
+
+    item_codes = list({item.item_code for item in doc.items})
+    barcode_map = {}
+    if item_codes:
+        for b in frappe.get_all(
+            "Item Barcode",
+            filters={"parent": ["in", item_codes], "parenttype": "Item"},
+            fields=["parent", "barcode"],
+        ):
+            barcode_map.setdefault(b.parent, []).append(b.barcode)
+
+    merged = {}       # (item_code, rate, uom) -> remaining row
+    for item in doc.items:
+        original_qty = abs(flt(item.qty))
+        if not original_qty:
+            continue
+
+        used = min(original_qty, returned_left.get(item.item_code, 0))
+        if used:
+            returned_left[item.item_code] -= used
+        remaining_qty = flt(original_qty - used, 6)
+        if remaining_qty <= 0:
+            continue
+
+        stock_qty = flt(item.stock_qty) * (remaining_qty / original_qty) if item.stock_qty else 0
+        key = (item.item_code, flt(item.rate), item.uom)
+        if key in merged:
+            row = merged[key]
+            row["qty"] = flt(row["qty"] + remaining_qty, 6)
+            row["stock_qty"] = flt(row["stock_qty"] + stock_qty, 6)
+            row["amount"] = flt(row["rate"]) * row["qty"]
+            continue
+
+        merged[key] = {
+            "row_id": item.name,
+            "item_code": item.item_code,
+            "item_name": item.item_name,
+            "rate": item.rate,
+            "qty": remaining_qty,
+            "amount": flt(item.rate) * remaining_qty,
+            "stock_qty": stock_qty,
+            "uom": item.uom,
+            "conversion_factor": item.conversion_factor,
+            "barcodes": barcode_map.get(item.item_code, []),
+        }
+
+    items = list(merged.values())
+    remaining_codes = {row["item_code"] for row in items}
+
+    # Lets the POS say "already returned" instead of "not in this invoice".
+    returned_items = [
+        {"item_code": code, "barcodes": barcode_map.get(code, [])}
+        for code in item_codes
+        if code not in remaining_codes
+    ]
+
+    if not return_invoices:
+        status = "valid"
+    elif items:
+        status = "partial"
+    else:
+        status = "full"
+
+    return {
+        "status": status,
+        "name": doc.name,
+        "customer": doc.customer,
+        "posting_date": doc.posting_date,
+        "grand_total": doc.grand_total,
+        "currency": doc.currency,
+        "items": items,
+        "returned_items": returned_items,
+        "return_invoices": return_invoices,
+    }
 
 
 @frappe.whitelist()

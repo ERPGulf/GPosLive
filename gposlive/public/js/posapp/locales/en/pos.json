@@ -2,7 +2,6 @@
   "home": "Home",
   "settings": "Settings",
   "language": "Language",
- 
   "closing_pos_shift": "Closing POS Shift",
   "edit": "Edit",
   "submit": "Submit",
@@ -17,8 +16,6 @@
   "TAX ID": "TAX ID",
   "Email": "Email",
   "Primary Address": "Primary Address",
-
-
   "Load Sales Invoice": "Load Sales Invoice",
   "Load previously saved invoices": "Load previously saved invoices",
   "Select an invoice to load": "Select an invoice to load",
@@ -27,17 +24,11 @@
   "Time": "Time",
   "Invoice": "Invoice",
   "Amount": "Amount",
-
-
   "Closing POS Shift": "Closing POS Shift",
   "Closing Amount": "Closing Amount",
   "Expected Amount": "Expected Amount",
   "Difference": "Difference",
-
   "NLine": "New Line",
- 
-
-   
   "search_items": "Search Items",
   "qty": "QTY",
   "nline": "NLine",
@@ -57,10 +48,7 @@
   "Address Line 1": "Address Line 1",
   "Address Line 2": "Address Line 2",
   "State": "State",
-  
   "Customer Address created successfully.": "Customer Address created successfully.",
-    
- 
   "New Customer": "New Customer",
   "Customer Name": "Customer Name",
   "Customer Name is required": "Customer Name is required",
@@ -84,23 +72,17 @@
   "Post code": "Post code",
   "Close": "Close",
   "Submit": "Submit",
-
-
   "Create POS Opening Shift": "Create POS Opening Shift",
   "POS Profile": "POS Profile",
   "Mode of Payment": "Mode of Payment",
   "Opening Amount": "Opening Amount",
   "Edit": "Edit",
   "Cancel": "Cancel",
-
-
   "Bundles": "Bundles",
   "Bundle": "Bundle",
   "Back": "Back",
   "Item Code": "Item Code",
   "Qty": "Qty",
-
-
   "Coupons": "Coupons",
   "Coupon": "Coupon",
   "Add": "Add",
@@ -108,7 +90,6 @@
   "Select a customer to use coupon": "Select a customer to use coupon",
   "This coupon already used!": "This coupon already used!",
   "Apply": "Apply",
-
   "Select Payment": "Select Payment",
   "Full Name": "Full Name",
   "Search": "Search",
@@ -118,9 +99,29 @@
   "Applied": "Applied",
   "Give Item": "Give Item",
   "New Offer Available": "New Offer Available",
-
-
   "select_return_invoice": "Select Return Invoice",
+  "scan_item_barcode": "Scan Item Barcode",
+  "return_ready_to_scan": "Ready to scan...",
+  "return_scan_disabled": "Disabled",
+  "return_scan_disabled_full": "Disabled (no items available for return)",
+  "return_locked": "Locked",
+  "return_reset": "Reset",
+  "return_col_item_name": "Item Name",
+  "return_col_item_code": "Item Code",
+  "return_col_price": "Price",
+  "return_col_action": "Action",
+  "return_total": "Return Total",
+  "return_scan_to_add": "Scan item barcodes to add items",
+  "return_scan_remaining": "Scan remaining unreturned items",
+  "return_no_data": "No data available",
+  "return_proceed": "Proceed & Add to Return",
+  "return_msg_partial": "Partial return already made for some items,",
+  "return_msg_full": "The entire invoice has already been returned,",
+  "return_print_link": "click here to print the return invoice",
+  "return_msg_not_found": "Please verify the invoice number or check if it is outdated",
+  "return_item_not_in_invoice": "{code} is not in this invoice",
+  "return_item_already_returned": "{code} has already been returned",
+  "return_item_qty_reached": "All remaining quantity of {code} is already added",
   "invoice_id": "Invoice ID",
   "search": "Search",
   "close": "Close",
@@ -129,12 +130,9 @@
   "date": "Date",
   "invoice": "Invoice",
   "amount": "Amount",
-
   "select_sales_orders": "Select Sales Orders",
   "order_id": "Order ID",
   "order": "Order",
-
-
   "update_customer": "Update Customer",
   "create_customer": "Create Customer",
   "customer_name": "Customer Name",
@@ -155,12 +153,8 @@
   "customer_created": "Customer created successfully.",
   "customer_updated": "Customer updated successfully.",
   "customer_creation_failed": "Customer creation failed.",
-
-
   "Select Item": "Select Item",
   "rate_currency": "{rate} {currency}",
-
-
   "POS": "POS",
   "Awesome": "Awesome",
   "Menu": "Menu",
@@ -169,9 +163,6 @@
   "Logout": "Logout",
   "About": "About",
   "Payments": "Payments",
-
-
-
   "Search Items": "Search Items",
   "Search by item code, serial number, batch no or barcode": "Search by item code, serial number, batch no or barcode",
   "QTY": "QTY",
@@ -179,22 +170,17 @@
   "Items Group": "Items Group",
   "List": "List",
   "Card": "Card",
-
   "Name": "Name",
   "Code": "Code",
   "Rate": "Rate",
   "Available QTY": "Available QTY",
-
   "is Offer": "is Offer",
-
   "Save and Clear": "Save and Clear",
   "Load Draft sales": "Load Draft sales",
   "Select S.O": "Select S.O",
   "Cancel Sale": "Cancel Sale",
   "Sales Return": "Sales Return",
   "PAY": "PAY",
-
- 
   "UOM": "UOM",
   "Rate Inc. Tax": "Rate Inc. Tax",
   "Discount Percentage": "Discount Percentage",
@@ -213,37 +199,30 @@
   "Total Qty": "Total Qty",
   "Shipping Rule": "Shipping Rule",
   "Shipping Rule not found": "Shipping Rule not found",
-
   "Additional Discount": "Additional Discount",
   "Add Percentage Discount": "Add Percentage Discount",
   "Items Discounts": "Items Discounts",
   "Total": "Total",
-
   "Submit & Print": "Submit & Print",
   "Cancel Payment": "Cancel Payment",
-
   "Credit Change": "Credit Change",
   "Paid Change": "Paid Change",
   "Paid Amount": "Paid Amount",
-
   "Rounded Total": "Rounded Total",
   "Grand Total": "Grand Total",
   "Discount Amount": "Discount Amount",
   "Total Amount": "Total Amount",
   "Tax and Charges": "Tax and Charges",
   "Net Total": "Net Total",
-
   "Cash": "Cash",
   "Credit Card": "Credit Card",
   "Bank": "Bank",
   "Wallet": "Wallet",
   "Bank Draft": "Bank Draft",
-
   "Redeem Loyalty Points": "Redeem Loyalty Points",
   "You can redeem upto": "You can redeem up to",
   "Redeemed Customer Credit": "Redeemed Customer Credit",
   "You can redeem credit upto": "You can redeem credit up to",
-
   "Address": "Address",
   "Purchase Order": "Purchase Order",
   "Purchase Order Date": "Purchase Order Date",
@@ -257,16 +236,12 @@
   "Redeem Credit": "Redeem Credit",
   "Sales Person": "Sales Person",
   "Mobile Number": "Mobile Number",
-
   "Change": "Change",
   "To Be Paid": "To Be Paid",
-
   "Items per page": "Items per page",
   "Sales Person not found": "Sales Person not found",
   "of": "of",
-
   "Select items to sell": "Select items to sell",
-
   "Cancel Sale ?": "Cancel Sale ?",
   "Yes, Cancel sale": "Yes, Cancel sale",
   "Charges not found": "Charges not found",
@@ -287,34 +262,22 @@
   "The item {0} cannot be returned because it is not in the invoice {1}": "The item {0} cannot be returned because it is not in the invoice {1}",
   "The QTY of the item {0} cannot be greater than {1}": "The QTY of the item {0} cannot be greater than {1}",
   "Loyalty Point Offer Applied": "Loyalty Point Offer Applied",
-
   "No data available": "No data available",
   "Please select a Sales Person before submitting.": "Please select a Sales Person before submitting.",
-
   "Get Payments {paymentMethod}": "Get Payments {paymentMethod}",
   "Confirm Mobile Number": "Confirm Mobile Number",
   "Please request phone payment or use other payment method": "Please request phone payment or use other payment method",
   "waiting_for_payment": "Waiting for payment...",
   "Payment request failed": "Payment request failed",
-
-
   "payment_request_timeout": "Payment Request took too long to respond. Please try requesting for payment again",
   "nothing_to_save": "Nothing to save",
-
   "input_too_long": "Input too long!",
-
   "error_saving_invoice": "Error saving the current invoice",
-
   "serial_already_added": "This Serial Number {serial} has already been added!",
-
-  "Selected customer not found in cached list." : "Selected customer not found in cached list.",
-
+  "Selected customer not found in cached list.": "Selected customer not found in cached list.",
   "ALL": "ALL",
-
   "barcode_not_found": "No Item has this barcode \"{code}\"",
-  "Pincode must be exactly 5 digits!" : "Pincode must be exactly 5 digits!",
-
-  "Building number must be exactly 4 digits!" : "Building number must be exactly 4 digits!",
-  "Mobile number must start with 9665 and be exactly 12 digits." : "Mobile number must start with 9665 and be exactly 12 digits."
-  
+  "Pincode must be exactly 5 digits!": "Pincode must be exactly 5 digits!",
+  "Building number must be exactly 4 digits!": "Building number must be exactly 4 digits!",
+  "Mobile number must start with 9665 and be exactly 12 digits.": "Mobile number must start with 9665 and be exactly 12 digits."
 }
