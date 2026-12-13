@@ -2163,7 +2163,7 @@ def get_invoice_for_return(
         # A partial number is accepted only when it identifies exactly one invoice.
         names = frappe.get_list(
             "Sales Invoice",
-            filters={**filters, "name": ["like", f"%{invoice_name}%"]},
+            filters={**filters, "name": ["like", f"{invoice_name}%"]},
             pluck="name",
             limit_page_length=2,
         )

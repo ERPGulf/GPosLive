@@ -403,13 +403,19 @@ export default {
 
       // return_doc keeps every remaining line, so the return screen can still
       // refuse a qty higher than what is left on the invoice.
+      const return_items = source.items.map((line) => this.build_item(line, flt(line.qty)));
       const return_doc = {
         name: source.name,
         customer: source.customer,
         posting_date: source.posting_date,
         grand_total: source.grand_total,
         currency: source.currency,
-        items: source.items.map((line) => this.build_item(line, flt(line.qty))),
+        // A scanned return never carries an invoice-level discount; send 0 (not
+        // undefined) so the return screen does not compute SR NaN.
+        discount_amount: 0,
+        additional_discount_percentage: 0,
+        total: return_items.reduce((sum, i) => sum + flt(i.amount), 0),
+        items: return_items,
       };
 
       const items = [];
