@@ -357,6 +357,17 @@ def make_closing_shift_from_opening(opening_shift: str) -> dict:
 @frappe.whitelist()
 def submit_closing_shift(closing_shift: str) -> dict:
     closing_shift = json.loads(closing_shift)
+    # Only ever build a POS Closing Shift here. Without this guard the endpoint
+    # would create and submit any doctype the caller names (e.g. a User with
+    # System Manager) because permissions are ignored below.
+    if closing_shift.get("doctype") != "POS Closing Shift":
+        frappe.throw(_("Invalid document type"))
+    opening = closing_shift.get("pos_opening_shift")
+    if opening and not (
+        frappe.db.get_value("POS Opening Shift", opening, "user") == frappe.session.user
+        or frappe.has_permission("POS Closing Shift", "submit")
+    ):
+        frappe.throw(_("You can only close your own POS shift"), frappe.PermissionError)
     closing_shift_doc = frappe.get_doc(closing_shift)
     closing_shift_doc.flags.ignore_permissions = True
     closing_shift_doc.save()

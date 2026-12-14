@@ -216,8 +216,8 @@ def get_items(
                 item_code, serial_no, batch_no, barcode
             )
             if item_group:
-                condition += " AND item_group like '%{item_group}%'".format(
-                    item_group=item_group
+                condition += " AND item_group like {0}".format(
+                    frappe.db.escape("%" + item_group + "%")
                 )
             limit = " LIMIT {search_limit}".format(search_limit=search_limit)
 
@@ -1923,7 +1923,16 @@ def set_customer_info(
     fieldname: str,
     value: str = "",
 ) -> str:
-    if fieldname == "referral_code": 
+    if not frappe.has_permission("Customer", "write", doc=customer):
+        frappe.throw(_("Not permitted to edit this customer"), frappe.PermissionError)
+    allowed_fields = {
+        "email_id", "mobile_no", "referral_code", "posa_referral_code",
+        "customer_name", "tax_id", "address_line1", "address_line2",
+        "custom_building_number", "pincode", "city",
+    }
+    if fieldname not in allowed_fields:
+        frappe.throw(_("Field {0} cannot be updated from POS").format(fieldname))
+    if fieldname == "referral_code":
         fieldname = "posa_referral_code"
     address_fields = [
         "address_line1", "address_line2", "custom_building_number", "pincode", "city"

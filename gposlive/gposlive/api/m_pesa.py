@@ -22,6 +22,15 @@ def get_token(app_key, app_secret, base_url):
 def confirmation(**kwargs):
     try:
         args = frappe._dict(kwargs)
+        # C2B confirmation is a bank callback, not a user action. Only accept a
+        # payment whose shortcode is explicitly allow-listed in site config
+        # (mpesa_allowed_shortcodes). Otherwise any logged-in user could inject
+        # fake incoming payments.
+        allowed = frappe.conf.get("mpesa_allowed_shortcodes") or []
+        if isinstance(allowed, str):
+            allowed = [allowed]
+        if not allowed or str(args.get("BusinessShortCode")) not in [str(x) for x in allowed]:
+            return {"ResultCode": 1, "ResultDesc": "Rejected"}
         doc = frappe.new_doc("Mpesa Payment Register")
         doc.transactiontype = args.get("TransactionType")
         doc.transid = args.get("TransID")
