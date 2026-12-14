@@ -905,8 +905,6 @@ def update_invoice(data: str) -> dict:
     
     if invoice_doc.is_return:
         invoice_doc.flags.ignore_permissions = True
-        invoice_doc.save()
-        invoice_doc.reload()
         _add_payments_to_return_invoice(invoice_doc)
 
     # if invoice_doc.customer:
@@ -981,11 +979,8 @@ def update_invoice(data: str) -> dict:
                     frappe.format_value(max_discount_percentage, "Percent")
                 )
             )
-    invoice_doc.save()
-    # frappe.db.commit()
-    if(invoice_doc.shipping_rule):
+    if invoice_doc.shipping_rule:
         apply_shipping_charges(invoice_doc)
-    # invoice_doc.rounded_total = frappe.utils.rounded(invoice_doc.grand_total)
     invoice_doc.save()
     return invoice_doc
 
@@ -1109,7 +1104,16 @@ def submit_invoice(invoice: str, data: str) -> dict:
     invoice_doc.flags.ignore_permissions = True
     frappe.flags.ignore_account_permission = True
     invoice_doc.posa_is_printed = 1
-    invoice_doc.save()
+    submit_in_background = frappe.get_value(
+        "POS Profile",
+        invoice_doc.pos_profile,
+        "posa_allow_submissions_in_background_job",
+    )
+    # Normal path: invoice_doc.submit() below is the single write that persists
+    # posa_is_printed and the payment changes, so the pre-save is only needed
+    # when the draft is handed to a background job.
+    if submit_in_background:
+        invoice_doc.save()
 
     if data.get("due_date"):
         frappe.db.set_value(
@@ -1127,11 +1131,7 @@ def submit_invoice(invoice: str, data: str) -> dict:
                 p.custom_transaction_id = transaction_number
 
 
-    if frappe.get_value(
-        "POS Profile",
-        invoice_doc.pos_profile,
-        "posa_allow_submissions_in_background_job",
-    ):
+    if submit_in_background:
         invoices_list = frappe.get_all(
             "Sales Invoice",
             filters={
