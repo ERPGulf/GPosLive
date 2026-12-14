@@ -201,7 +201,7 @@ def get_items(
         condition += get_item_group_condition(pos_profile.get("name"))
 
         if use_limit_search:
-            search_limit = pos_profile.get("posa_search_limit") or 500
+            search_limit = cint(pos_profile.get("posa_search_limit")) or 500
             if search_value:
                 data = search_serial_or_batch_or_barcode_number(
                     search_value, search_serial_no
@@ -219,7 +219,7 @@ def get_items(
                 condition += " AND item_group like {0}".format(
                     frappe.db.escape("%" + item_group + "%")
                 )
-            limit = " LIMIT {search_limit}".format(search_limit=search_limit)
+            limit = " LIMIT {0}".format(cint(search_limit))
 
         if not posa_show_template_items:
             condition += " AND has_variants = 0"
